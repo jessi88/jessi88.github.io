@@ -3,130 +3,211 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jessica Bosch | Data Visualization Designer</title>
+    <title>Jessica Bosch — Computational Scientist & Visual Thinker</title>
     <meta
       name="description"
-      content="Jessica Bosch — Data visualization designer blending analysis, code, and editorial clarity."
+      content="Jessica Bosch is a Senior Computational Scientist with a PhD in Mathematics, working across scientific computing, numerical methods, and interactive data visualization."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
   </head>
-  <body>
+  <body class="page-home">
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <div class="page-transition" aria-hidden="true"></div>
+
     <div class="site-shell">
       <header class="site-header">
-        <a href="#home" class="brand" aria-label="Jessica Bosch home">
-          <span class="brand-mark"></span>
+        <a href="index.html" class="brand" aria-label="Jessica Bosch home" data-cursor="grow">
+          <span class="brand-glyph">∿</span>
           <span>Jessica Bosch</span>
         </a>
 
         <nav class="site-nav" aria-label="Primary navigation">
-          <a href="portfolio.html">Portfolio</a>
+          <a href="portfolio.html">Work</a>
           <a href="about.html">About</a>
           <a href="#connect">Connect</a>
         </nav>
       </header>
 
-      <main id="home" class="hero">
-        <section class="hero-copy">
-          <p class="eyebrow">Data visualization · analytics · storytelling</p>
+      <main>
+        <section class="home-hero" id="home">
+          <div class="hero-kicker reveal">
+            <span class="status-dot"></span>
+            Senior Computational Scientist · Q Endeavors · Vancouver
+          </div>
 
-          <h1 class="hero-title">
-            Designing
-            <span>clarity</span>
-            from data.
-          </h1>
+          <div class="hero-statement reveal">
+            <h1>
+              I solve complex
+              <span class="hero-word hero-word-math">systems.</span>
+              <span class="hero-word hero-word-visual">Then I make them legible.</span>
+            </h1>
+          </div>
 
-          <div class="hero-intro">
+          <div class="hero-bottom reveal">
             <p class="hero-lead">
-              Specializing in the intersection of mathematical rigor and
-              purpose-driven data storytelling. I transform complex datasets
-              into clear, actionable insights for mission-oriented
-              organizations.
+              Math PhD turned data scientist, analyst, visual storyteller — and now back to
+              scientific computing. I build high-performance numerical methods and intuitive
+              visual systems for difficult problems.
             </p>
 
-            <p class="hero-meta">
-              PhD in Mathematics · Data Analyst · Focused on high-impact,
-              insight-driven work
+            <div class="hero-actions">
+              <a class="button button-primary" href="about.html">Follow the trajectory <span>↗</span></a>
+              <a class="button button-ghost" href="portfolio.html">Explore visual work</a>
+            </div>
+          </div>
+
+          <div class="math-stage reveal" aria-label="An abstract interactive field inspired by numerical mathematics">
+            <canvas id="math-canvas" aria-hidden="true"></canvas>
+            <div class="math-stage-grid" aria-hidden="true"></div>
+            <div class="math-stage-label label-a">PDEs</div>
+            <div class="math-stage-label label-b">Ax = λx</div>
+            <div class="math-stage-label label-c">C++</div>
+            <div class="math-stage-label label-d">D3.js</div>
+            <div class="math-stage-center">
+              <span class="stage-micro">CURRENT MODE</span>
+              <strong>COMPUTE<br />+ COMMUNICATE</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="identity-section" aria-labelledby="identity-title">
+          <div class="section-index">01 / IDENTITY</div>
+          <div class="identity-grid">
+            <h2 id="identity-title">One career,<br />two instincts.</h2>
+
+            <article class="identity-card identity-card-calc">
+              <p class="card-index">A</p>
+              <p class="card-eyebrow">Compute</p>
+              <h3>Mathematics as an engine.</h3>
+              <p>
+                Numerical linear algebra, PDE solvers, scientific algorithms, C++, Python,
+                and high-performance computing. Today, that foundation is applied to complex
+                molecular simulation.
+              </p>
+            </article>
+
+            <article class="identity-card identity-card-viz">
+              <p class="card-index">B</p>
+              <p class="card-eyebrow">Communicate</p>
+              <h3>Visualization as a way of thinking.</h3>
+              <p>
+                D3, React, Tableau, editorial structure, and interaction design. I use visual
+                systems to reveal structure in high-dimensional data — not to decorate it.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="trajectory-section" aria-labelledby="trajectory-title">
+          <div class="section-index">02 / TRAJECTORY</div>
+          <div class="trajectory-head">
+            <h2 id="trajectory-title">A non-linear path.<br />A surprisingly coherent one.</h2>
+            <p>
+              Research taught me rigor. Data work taught me usefulness. Design taught me
+              clarity. My current role brings those threads back together.
             </p>
           </div>
 
-          <div class="hero-actions">
-            <a class="button button-primary" href="portfolio.html">View projects</a>
-            <a
-              class="button button-secondary"
-              href="https://github.com/jessi88"
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub
+          <div class="trajectory-line" role="list">
+            <div class="trajectory-stop" role="listitem">
+              <span class="year">2013–18</span>
+              <strong>Numerical mathematics</strong>
+              <small>Max Planck · UBC</small>
+            </div>
+            <div class="trajectory-stop" role="listitem">
+              <span class="year">2021–26</span>
+              <strong>Data science + analytics</strong>
+              <small>Cascadia · REW · HelloFresh</small>
+            </div>
+            <div class="trajectory-stop current" role="listitem">
+              <span class="year">2026→</span>
+              <strong>Scientific computing</strong>
+              <small>Q Endeavors</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="selected-work" id="projects" aria-labelledby="selected-title">
+          <div class="section-index">03 / SELECTED VISUAL WORK</div>
+          <div class="selected-head">
+            <h2 id="selected-title">My visual lab<br />after hours.</h2>
+            <a href="portfolio.html" class="text-link">See all projects <span>↗</span></a>
+          </div>
+
+          <div class="work-grid">
+            <a class="work-card work-card-rings" href="https://jessi88.github.io/pacific-climate-rings/" target="_blank" rel="noreferrer">
+              <div class="work-number">01</div>
+              <div class="work-art rings-art" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="work-copy">
+                <p>Climate data story · D3 + React</p>
+                <h3>Pacific Heat Rings</h3>
+                <span>176 years of Pacific sea-surface temperature anomalies.</span>
+              </div>
+            </a>
+
+            <a class="work-card work-card-breath" href="https://jessi88.github.io/ocean-bloom/" target="_blank" rel="noreferrer">
+              <div class="work-number">02</div>
+              <div class="work-art breath-art" aria-hidden="true"></div>
+              <div class="work-copy">
+                <p>Ocean science · Scrollytelling</p>
+                <h3>Every Second Breath</h3>
+                <span>A visual story about the North Atlantic phytoplankton bloom.</span>
+              </div>
+            </a>
+
+            <a class="work-card work-card-noise" href="https://jessi88.github.io/noise-solution/" target="_blank" rel="noreferrer">
+              <div class="work-number">03</div>
+              <div class="work-art noise-art" aria-hidden="true">
+                <svg viewBox="0 0 600 260" preserveAspectRatio="none">
+                  <path d="M0,150 C65,155 70,70 130,128 S215,210 275,120 S360,42 415,126 S510,190 600,92" />
+                </svg>
+              </div>
+              <div class="work-copy">
+                <p>Social impact · Data storytelling</p>
+                <h3>Noise Solution</h3>
+                <span>Turning wellbeing data into rhythm, movement, and human stories.</span>
+              </div>
             </a>
           </div>
         </section>
 
-        <aside class="hero-panel" aria-label="Selected profile highlights">
-          <div class="panel-grid"></div>
+        <section class="manifesto-section" aria-label="Working philosophy">
+          <p class="manifesto-small">THE THROUGH-LINE</p>
+          <p class="manifesto-big">
+            <span>Find the structure.</span>
+            <span>Build the system.</span>
+            <span>Make it understandable.</span>
+          </p>
+        </section>
 
-          <div class="panel-card panel-card-large">
-            <p class="panel-label">What I do</p>
-            <p class="panel-value">
-              Transform data into clarity, direction, and action
-            </p>
-            <p class="panel-note">
-              I help organizations make better decisions through thoughtful
-              analysis, strong visual structure, and purposeful storytelling.
-            </p>
+        <section class="connect-section" id="connect">
+          <div class="connect-mark">∑</div>
+          <div>
+            <p class="section-index">04 / CONNECT</p>
+            <h2>Complex problem?<br />I’m listening.</h2>
           </div>
-
-          <div class="panel-row">
-            <div class="panel-card">
-              <p class="panel-label">Focus</p>
-              <p class="panel-stat">Insight</p>
-              <p class="panel-note">
-                Data visualization, dashboards, and narrative analysis
-              </p>
-            </div>
-
-            <div class="panel-card">
-              <p class="panel-label">Foundation</p>
-              <p class="panel-stat">PhD</p>
-              <p class="panel-note">
-                Mathematics, analytical depth, and structured thinking
-              </p>
-            </div>
+          <div class="connect-links">
+            <a href="mailto:jessica.bosch88@gmail.com">Email ↗</a>
+            <a href="https://www.linkedin.com/in/jbosch88/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/jessi88/" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a href="https://public.tableau.com/app/profile/jessica.bosch/" target="_blank" rel="noreferrer">Tableau ↗</a>
           </div>
-
-          <div class="panel-card panel-card-quote">
-            <p class="panel-label">Approach</p>
-            <p class="quote">
-              From complexity to clarity — with rigor, restraint, and purpose.
-            </p>
-          </div>
-        </aside>
+        </section>
       </main>
 
       <footer class="site-footer">
-        <p>
-          Open to data visualization and analytics work with mission-oriented
-          organizations.
-        </p>
-
-        <div class="footer-links">
-          <a href="mailto:jessica.bosch88@gmail.com"
-            >jessica.bosch88@gmail.com</a
-          >
-          <a
-            href="https://www.linkedin.com/in/jbosch88/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            LinkedIn
-          </a>
-        </div>
+        <p>Jessica Bosch · PhD Mathematics · Senior Computational Scientist</p>
+        <p>Built with curiosity, caffeine, and too many coordinate systems.</p>
       </footer>
     </div>
   </body>

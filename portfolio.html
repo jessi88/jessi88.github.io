@@ -3,30 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio | Jessica Bosch</title>
+    <title>Visual Work — Jessica Bosch</title>
     <meta
       name="description"
-      content="Portfolio of Jessica Bosch — GitHub builds, Tableau dashboards, and selected data visualization work."
+      content="Independent visual work by Jessica Bosch — interactive data stories, D3 + React experiments, and impact dashboards."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
   </head>
 
-  <body>
+  <body class="page-portfolio">
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <div class="page-transition" aria-hidden="true"></div>
     <div class="site-shell">
       <header class="site-header">
         <a href="index.html" class="brand" aria-label="Jessica Bosch home">
-          <span class="brand-mark"></span>
+          <span class="brand-glyph">∿</span>
           <span>Jessica Bosch</span>
         </a>
 
         <nav class="site-nav" aria-label="Primary navigation">
-          <a href="portfolio.html" aria-current="page">Portfolio</a>
+          <a href="portfolio.html" aria-current="page">Work</a>
           <a href="about.html">About</a>
           <a href="index.html#connect">Connect</a>
         </nav>
@@ -35,24 +38,20 @@
       <main class="portfolio-page">
         <section class="hero">
           <section class="hero-copy">
-            <p class="eyebrow">Portfolio · GitHub · Tableau</p>
+            <p class="eyebrow">VISUAL LAB / INDEPENDENT WORK</p>
 
-            <h1 class="hero-title">
-              Data,
-              <span>designed</span>
-              to be read.
+            <h1 class="hero-title portfolio-hero-title">
+              Side quests,
+              <span>serious craft.</span>
             </h1>
 
             <div class="hero-intro">
               <p class="hero-lead">
-                A curated selection of dashboards, interactive visualizations,
-                and frontend experiments focused on clarity, storytelling, and
-                human-centered data experiences.
+                Independent data stories, impact projects, and visual experiments where I get to explore interaction, editorial structure, and the joy of making complex things readable.
               </p>
 
               <p class="hero-meta">
-                Tableau Public · D3 + React · Interactive dashboards ·
-                Purpose-driven storytelling
+                D3 + React · Tableau · Climate · Social impact · Visual systems
               </p>
             </div>
           </section>
@@ -61,28 +60,22 @@
             <div class="panel-grid"></div>
 
             <div class="panel-card panel-card-large">
-              <p class="panel-label">Portfolio</p>
-              <p class="panel-value">
-                A selection of dashboards and interactive work focused on
-                clarity, structure, and decision-making.
-              </p>
-              <p class="panel-note">
-                Each project translates complex data into interfaces that are
-                easy to navigate, interpret, and act on.
-              </p>
+              <p class="panel-label">Why I keep making</p>
+              <p class="panel-value">Because understanding has a visual form.</p>
+              <p class="panel-note">These projects are where science, design, code, and curiosity meet.</p>
             </div>
 
             <div class="panel-row">
               <div class="panel-card">
                 <p class="panel-label">Medium</p>
-                <p class="panel-stat">Tableau · Web</p>
+                <p class="panel-stat">Web</p>
                 <p class="panel-note">
                   Interactive dashboards and browser-based visualizations.
                 </p>
               </div>
 
               <div class="panel-card">
-                <p class="panel-label">Focus</p>
+                <p class="panel-label">Rule</p>
                 <p class="panel-stat">Clarity</p>
                 <p class="panel-note">
                   Reducing complexity without losing analytical depth.
@@ -93,7 +86,7 @@
             <div class="panel-card panel-card-quote">
               <p class="panel-label">Approach</p>
               <p class="quote">
-                Good data work is not just correct — it is understandable.
+                The chart is never the point. The understanding is.
               </p>
             </div>
           </aside>
@@ -107,14 +100,10 @@
             <div class="portfolio-intro-copy">
               <p class="section-label">Selected work</p>
               <h2>
-                A curated gallery of dashboards, visual stories, and frontend
-                builds.
+                A small archive of things I cared enough to build.
               </h2>
               <p>
-                This section brings together Tableau dashboards and GitHub-based
-                projects in one streamlined, preview-first gallery. The goal is
-                simple: transform complex information into experiences that are
-                intuitive, readable, and engaging.
+                Scroll sideways. Hover. Click through. Each project is a different experiment in how data can feel — rigorous, clear, and a little unexpected.
               </p>
             </div>
           </div>
@@ -683,8 +672,7 @@
           <div class="about-cta-copy">
             <p class="section-label">More work</p>
             <h2>
-              Additional projects can expand here over time — especially GitHub
-              prototypes, Tableau stories, and bespoke data design case studies.
+              The archive keeps growing whenever a dataset, visual idea, or oddly specific question refuses to leave me alone.
             </h2>
           </div>
 
@@ -710,10 +698,7 @@
       </main>
 
       <footer class="site-footer">
-        <p>
-          Open to data visualization and analytics work with mission-oriented
-          organizations.
-        </p>
+        <p>Jessica Bosch · computational scientist by day · visual tinkerer by night</p>
 
         <div class="footer-links">
           <a href="mailto:jessica.bosch88@gmail.com"
@@ -729,5 +714,6 @@
         </div>
       </footer>
     </div>
+  <script src="script.js" defer></script>
   </body>
 </html>
