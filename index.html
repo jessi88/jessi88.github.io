@@ -24,7 +24,12 @@
 
     <div class="site-shell">
       <header class="site-header">
-        <a href="index.html" class="brand" aria-label="Jessica Bosch home" data-cursor="grow">
+        <a
+          href="index.html"
+          class="brand"
+          aria-label="Jessica Bosch home"
+          data-cursor="grow"
+        >
           <span class="brand-glyph">∿</span>
           <span>Jessica Bosch</span>
         </a>
@@ -40,31 +45,41 @@
         <section class="home-hero" id="home">
           <div class="hero-kicker reveal">
             <span class="status-dot"></span>
-            Senior Computational Scientist · Q Endeavors · Vancouver
+            Senior Computational Scientist · Q Endeavors · Vancouver, BC
           </div>
 
           <div class="hero-statement reveal">
             <h1>
               I solve complex
               <span class="hero-word hero-word-math">systems.</span>
-              <span class="hero-word hero-word-visual">Then I make them legible.</span>
+              <span class="hero-word hero-word-visual"
+                >Then I make them legible.</span
+              >
             </h1>
           </div>
 
           <div class="hero-bottom reveal">
             <p class="hero-lead">
-              Math PhD turned data scientist, analyst, visual storyteller — and now back to
-              scientific computing. I build high-performance numerical methods and intuitive
-              visual systems for difficult problems.
+              Math PhD turned data scientist, analyst, visual storyteller — and
+              now back to scientific computing. I build high-performance
+              numerical methods and intuitive visual systems for difficult
+              problems.
             </p>
 
             <div class="hero-actions">
-              <a class="button button-primary" href="about.html">Follow the trajectory <span>↗</span></a>
-              <a class="button button-ghost" href="portfolio.html">Explore visual work</a>
+              <a class="button button-primary" href="about.html"
+                >Follow the trajectory <span>↗</span></a
+              >
+              <a class="button button-ghost" href="portfolio.html"
+                >Explore visual work</a
+              >
             </div>
           </div>
 
-          <div class="math-stage reveal" aria-label="An abstract interactive field inspired by numerical mathematics">
+          <div
+            class="math-stage reveal"
+            aria-label="An abstract interactive field inspired by numerical mathematics"
+          >
             <canvas id="math-canvas" aria-hidden="true"></canvas>
             <div class="math-stage-grid" aria-hidden="true"></div>
             <div class="math-stage-label label-a">PDEs</div>
@@ -88,9 +103,9 @@
               <p class="card-eyebrow">Compute</p>
               <h3>Mathematics as an engine.</h3>
               <p>
-                Numerical linear algebra, PDE solvers, scientific algorithms, C++, Python,
-                and high-performance computing. Today, that foundation is applied to complex
-                molecular simulation.
+                Numerical linear algebra, PDE solvers, scientific algorithms,
+                C++, Python, and high-performance computing. Today, that
+                foundation is applied to complex molecular simulation.
               </p>
             </article>
 
@@ -99,8 +114,9 @@
               <p class="card-eyebrow">Communicate</p>
               <h3>Visualization as a way of thinking.</h3>
               <p>
-                D3, React, Tableau, editorial structure, and interaction design. I use visual
-                systems to reveal structure in high-dimensional data — not to decorate it.
+                D3, React, Tableau, editorial structure, and interaction design.
+                I use visual systems to reveal structure in high-dimensional
+                data — not to decorate it.
               </p>
             </article>
           </div>
@@ -109,73 +125,157 @@
         <section class="trajectory-section" aria-labelledby="trajectory-title">
           <div class="section-index">02 / TRAJECTORY</div>
           <div class="trajectory-head">
-            <h2 id="trajectory-title">A non-linear path.<br />A surprisingly coherent one.</h2>
+            <h2 id="trajectory-title">
+              A non-linear path.<br />A surprisingly coherent one.
+            </h2>
             <p>
-              Research taught me rigor. Data work taught me usefulness. Design taught me
-              clarity. My current role brings those threads back together.
+              Research taught me rigor. Data work taught me usefulness. Design
+              taught me clarity. My current role brings those threads back
+              together.
             </p>
           </div>
 
-          <div class="trajectory-line" role="list">
-            <div class="trajectory-stop" role="listitem">
-              <span class="year">2013–18</span>
-              <strong>Numerical mathematics</strong>
-              <small>Max Planck · UBC</small>
+          <div class="trajectory-map">
+            <div
+              class="trajectory-sketch trajectory-sketch-desktop"
+              aria-hidden="true"
+            >
+              <svg viewBox="0 0 1000 230" preserveAspectRatio="none">
+                <path
+                  class="trajectory-path trajectory-path-shadow"
+                  d="M42 150 C180 46 328 205 495 124 C650 49 766 32 958 96"
+                />
+                <path
+                  class="trajectory-path"
+                  d="M42 150 C180 46 328 205 495 124 C650 49 766 32 958 96"
+                />
+                <circle class="trajectory-node" cx="54" cy="143" r="11" />
+                <circle class="trajectory-node" cx="495" cy="124" r="11" />
+                <circle
+                  class="trajectory-node trajectory-node-current"
+                  cx="946"
+                  cy="97"
+                  r="12"
+                />
+              </svg>
+              <span class="trajectory-note">not exactly a straight line →</span>
             </div>
-            <div class="trajectory-stop" role="listitem">
-              <span class="year">2021–26</span>
-              <strong>Data science + analytics</strong>
-              <small>Cascadia · REW · HelloFresh</small>
+
+            <div class="trajectory-sketch-mobile" aria-hidden="true">
+              <svg viewBox="0 0 88 420" preserveAspectRatio="none">
+                <path
+                  class="trajectory-path trajectory-path-shadow"
+                  d="M30 14 C70 78 10 132 42 202 C76 270 12 330 48 406"
+                />
+                <path
+                  class="trajectory-path"
+                  d="M30 14 C70 78 10 132 42 202 C76 270 12 330 48 406"
+                />
+
+                <circle class="trajectory-node" cx="31" cy="18" r="10" />
+                <circle class="trajectory-node" cx="42" cy="202" r="10" />
+                <circle
+                  class="trajectory-node trajectory-node-current"
+                  cx="48"
+                  cy="402"
+                  r="11"
+                />
+              </svg>
             </div>
-            <div class="trajectory-stop current" role="listitem">
-              <span class="year">2026→</span>
-              <strong>Scientific computing</strong>
-              <small>Q Endeavors</small>
+
+            <div class="trajectory-line" role="list">
+              <div class="trajectory-stop" role="listitem">
+                <span class="year">2013–18</span>
+                <strong>Numerical mathematics</strong>
+                <small>Max Planck Institute · UBC</small>
+              </div>
+              <div class="trajectory-stop" role="listitem">
+                <span class="year">2021–26</span>
+                <strong>Data science + analytics</strong>
+                <small>Cascadia Scientific · REW · HelloFresh</small>
+              </div>
+              <div class="trajectory-stop current" role="listitem">
+                <span class="year">2026→</span>
+                <strong>Scientific computing</strong>
+                <small>Q Endeavors</small>
+              </div>
             </div>
           </div>
         </section>
 
-        <section class="selected-work" id="projects" aria-labelledby="selected-title">
+        <section
+          class="selected-work"
+          id="projects"
+          aria-labelledby="selected-title"
+        >
           <div class="section-index">03 / SELECTED VISUAL WORK</div>
           <div class="selected-head">
             <h2 id="selected-title">My visual lab<br />after hours.</h2>
-            <a href="portfolio.html" class="text-link">See all projects <span>↗</span></a>
+            <a href="portfolio.html" class="text-link"
+              >See all projects <span>↗</span></a
+            >
           </div>
 
           <div class="work-grid">
-            <a class="work-card work-card-rings" href="https://jessi88.github.io/pacific-climate-rings/" target="_blank" rel="noreferrer">
+            <a
+              class="work-card work-card-rings"
+              href="https://jessi88.github.io/pacific-climate-rings/"
+              target="_blank"
+              rel="noreferrer"
+            >
               <div class="work-number">01</div>
               <div class="work-art rings-art" aria-hidden="true">
-                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span
+                ><span></span>
               </div>
               <div class="work-copy">
-                <p>Climate data story · D3 + React</p>
+                <p>Climate Change</p>
                 <h3>Pacific Heat Rings</h3>
-                <span>176 years of Pacific sea-surface temperature anomalies.</span>
+                <span
+                  >176 years of Pacific sea-surface temperature anomalies.</span
+                >
               </div>
             </a>
 
-            <a class="work-card work-card-breath" href="https://jessi88.github.io/ocean-bloom/" target="_blank" rel="noreferrer">
+            <a
+              class="work-card work-card-breath"
+              href="https://jessi88.github.io/ocean-bloom/"
+              target="_blank"
+              rel="noreferrer"
+            >
               <div class="work-number">02</div>
               <div class="work-art breath-art" aria-hidden="true"></div>
               <div class="work-copy">
-                <p>Ocean science · Scrollytelling</p>
+                <p>Ocean science</p>
                 <h3>Every Second Breath</h3>
-                <span>A visual story about the North Atlantic phytoplankton bloom.</span>
+                <span
+                  >A visual story about the North Atlantic phytoplankton
+                  bloom.</span
+                >
               </div>
             </a>
 
-            <a class="work-card work-card-noise" href="https://jessi88.github.io/noise-solution/" target="_blank" rel="noreferrer">
+            <a
+              class="work-card work-card-noise"
+              href="https://jessi88.github.io/noise-solution/"
+              target="_blank"
+              rel="noreferrer"
+            >
               <div class="work-number">03</div>
               <div class="work-art noise-art" aria-hidden="true">
                 <svg viewBox="0 0 600 260" preserveAspectRatio="none">
-                  <path d="M0,150 C65,155 70,70 130,128 S215,210 275,120 S360,42 415,126 S510,190 600,92" />
+                  <path
+                    d="M0,150 C65,155 70,70 130,128 S215,210 275,120 S360,42 415,126 S510,190 600,92"
+                  />
                 </svg>
               </div>
               <div class="work-copy">
-                <p>Social impact · Data storytelling</p>
+                <p>Social impact</p>
                 <h3>Noise Solution</h3>
-                <span>Turning wellbeing data into rhythm, movement, and human stories.</span>
+                <span
+                  >Turning wellbeing data into rhythm, movement, and human
+                  stories.</span
+                >
               </div>
             </a>
           </div>
@@ -186,7 +286,7 @@
           <p class="manifesto-big">
             <span>Find the structure.</span>
             <span>Build the system.</span>
-            <span>Make it understandable.</span>
+            <span>Make it <em>understandable.</em></span>
           </p>
         </section>
 
@@ -198,9 +298,24 @@
           </div>
           <div class="connect-links">
             <a href="mailto:jessica.bosch88@gmail.com">Email ↗</a>
-            <a href="https://www.linkedin.com/in/jbosch88/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            <a href="https://github.com/jessi88/" target="_blank" rel="noreferrer">GitHub ↗</a>
-            <a href="https://public.tableau.com/app/profile/jessica.bosch/" target="_blank" rel="noreferrer">Tableau ↗</a>
+            <a
+              href="https://www.linkedin.com/in/jbosch88/"
+              target="_blank"
+              rel="noreferrer"
+              >LinkedIn ↗</a
+            >
+            <a
+              href="https://github.com/jessi88/"
+              target="_blank"
+              rel="noreferrer"
+              >GitHub ↗</a
+            >
+            <a
+              href="https://public.tableau.com/app/profile/jessica.bosch/"
+              target="_blank"
+              rel="noreferrer"
+              >Tableau ↗</a
+            >
           </div>
         </section>
       </main>
