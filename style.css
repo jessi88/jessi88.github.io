@@ -519,12 +519,12 @@ main {
   color: var(--ink-soft);
 }
 
-.work-card-noise .work-copy > p {
+.work-card-deadliest .work-copy > p {
   color: var(--paper-3);
   opacity: 0.72;
 }
 
-.work-card-noise .work-copy span {
+.work-card-deadliest .work-copy span {
   color: var(--paper-3);
   opacity: 0.82;
 }
@@ -1032,13 +1032,25 @@ main {
   content: "bloom";
   color: var(--blue);
 }
-.work-card-noise {
+
+.work-card-deadliest {
   background: var(--ink);
   color: var(--paper-3);
 }
-.work-card-noise::after {
-  content: "rhythm";
+
+.work-card-deadliest::after {
+  content: "scale";
   color: var(--yellow);
+}
+
+.work-card-deadliest .work-copy > p {
+  color: var(--paper-3);
+  opacity: 0.72;
+}
+
+.work-card-deadliest .work-copy span {
+  color: var(--paper-3);
+  opacity: 0.82;
 }
 
 .work-number {
@@ -1124,24 +1136,55 @@ main {
   mix-blend-mode: screen;
 }
 
-.noise-art {
-  display: flex;
-  align-items: center;
+.deadliest-art {
+  display: grid;
+  place-items: center;
   background: #111;
 }
 
-.noise-art svg {
-  width: 100%;
-  height: 220px;
-  overflow: visible;
+.deadliest-radial {
+  width: min(250px, 72%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+
+  background:
+    radial-gradient(
+      circle,
+      transparent 0 19%,
+      rgba(255, 255, 255, 0.18) 20% 20.7%,
+      transparent 21% 38%,
+      rgba(255, 255, 255, 0.13) 39% 39.7%,
+      transparent 40% 58%,
+      rgba(255, 255, 255, 0.1) 59% 59.7%,
+      transparent 60%
+    ),
+    repeating-conic-gradient(
+      from -90deg,
+      var(--yellow) 0deg 4deg,
+      transparent 4deg 18deg
+    );
 }
 
-.noise-art path {
-  fill: none;
-  stroke: var(--yellow);
-  stroke-width: 8;
-  filter: drop-shadow(0 0 6px var(--yellow))
-    drop-shadow(0 0 16px rgba(255, 216, 77, 0.64));
+.deadliest-radial::before {
+  content: "";
+  position: absolute;
+  inset: 24%;
+  border-radius: 50%;
+  background: #111;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+}
+
+.deadliest-radial::after {
+  content: "fear ≠ scale";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  width: max-content;
+  color: var(--paper-3);
+  font-family: var(--hand);
+  font-size: 1.15rem;
 }
 
 .work-copy {
@@ -1795,13 +1838,15 @@ main {
 }
 
 .project-slide:nth-child(3n + 1) {
+  background: color-mix(in srgb, var(--coral-soft) 70%, white);
+}
+
+.project-slide:nth-child(3n + 2) {
   background: color-mix(in srgb, var(--yellow-soft) 70%, white);
 }
-.project-slide:nth-child(3n + 2) {
-  background: color-mix(in srgb, var(--blue-soft) 70%, white);
-}
+
 .project-slide:nth-child(3n + 3) {
-  background: color-mix(in srgb, var(--coral-soft) 70%, white);
+  background: color-mix(in srgb, var(--blue-soft) 70%, white);
 }
 
 .project-slide-copy {

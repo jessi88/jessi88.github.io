@@ -416,10 +416,16 @@
     rail.addEventListener(
       "wheel",
       (event) => {
-        if (
-          window.innerWidth < 960 ||
-          Math.abs(event.deltaY) < Math.abs(event.deltaX)
-        ) {
+        if (window.innerWidth < 960) return;
+
+        // Keep normal vertical page scrolling
+        // when the pointer is over project text.
+        if (event.target.closest(".project-slide-copy")) {
+          return;
+        }
+
+        // Preserve native horizontal scrolling.
+        if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
           return;
         }
 
