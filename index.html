@@ -1,327 +1,175 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jessica Bosch — Computational Scientist & Visual Thinker</title>
-    <meta
-      name="description"
-      content="Jessica Bosch is a Senior Computational Scientist with a PhD in Mathematics, working across scientific computing, numerical methods, and interactive data visualization."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css" />
-    <script src="script.js" defer></script>
-  </head>
-  <body class="page-home">
-    <div class="cursor-dot" aria-hidden="true"></div>
-    <div class="cursor-ring" aria-hidden="true"></div>
-    <div class="page-transition" aria-hidden="true"></div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jessica Bosch</title>
+<meta name="description" content="I'm Jessica Bosch, a mathematician in quantum chemistry. I compute how molecules behave.">
+<meta name="theme-color" content="#EFE9F2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jessica Bosch">
+<meta property="og:description" content="I'm Jessica Bosch, a mathematician in quantum chemistry. I compute how molecules behave.">
+<meta property="og:url" content="https://jessi88.github.io/">
+<meta property="og:image" content="https://jessi88.github.io/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jessi88.github.io/">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/icon.png">
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var l=localStorage.getItem('look');if(l)document.documentElement.dataset.look=l}catch(e){}</script>
+<link rel="stylesheet" href="style.css?v=yarn1">
+<script src="yarn.js?v=yarn1" defer></script>
+<script src="script.js?v=yarn1" defer></script>
+</head>
+<body>
+<div id="page">
+<div id="behind" style="display: contents">
+<canvas id="drawing" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
 
-    <div class="site-shell">
-      <header class="site-header">
-        <a
-          href="index.html"
-          class="brand"
-          aria-label="Jessica Bosch home"
-          data-cursor="grow"
-        >
-          <span class="brand-glyph">∿</span>
-          <span>Jessica Bosch</span>
-        </a>
+<header style="position: absolute; z-index: 3; top: 0; left: 0; right: 0; box-sizing: border-box; padding: 24px clamp(20px, 3vw, 44px); display: flex; align-items: center; justify-content: space-between; pointer-events: none">
+<button type="button" id="home" aria-label="Jessica Bosch, back to the start" style="pointer-events: auto; width: 56px; height: 56px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer">
+<svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6.800 16C5 29.500 13 36.500 24 36.500S43 29.500 41.200 16"/><path d="M24 15.500v29.500"/><path fill="currentColor" stroke-width="3" d="M6.300 17.500C5.600 12.800 6 8 7.300 3.500 12 5.500 16 9 18.300 13c-4.600.4-8.800 1.900-12 4.500ZM41.700 17.500C42.400 12.800 42 8 40.700 3.500 36 5.500 32 9 29.700 13c4.600.4 8.800 1.900 12 4.500Z"/></svg>
+</button>
+<div style="display: flex; align-items: center; gap: 8px">
+<button type="button" id="look" aria-label="Switch to dark version" title="Switch to dark version" style="pointer-events: auto; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; display: grid; place-items: center">
+<svg class="moon" viewBox="0 0 28 28" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M11.500 3.200A11 11 0 1 0 24.800 16.500 9.200 9.200 0 0 1 11.500 3.200Z"/></svg>
+<svg class="sun" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="14" cy="14" r="4.800" fill="currentColor"/><path d="M14 2.500v2M14 23.500v2M2.500 14h2M23.500 14h2M5.900 5.900l1.400 1.400M20.700 20.700l1.400 1.400M22.100 5.900l-1.400 1.400M7.300 20.700l-1.400 1.400"/></svg>
+</button>
+<button type="button" id="sound" aria-label="Sound" aria-pressed="false" style="pointer-events: auto; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; display: grid; place-items: center">
+<svg viewBox="0 0 32 20" width="32" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10h28"/></svg>
+</button>
+</div>
+</header>
 
-        <nav class="site-nav" aria-label="Primary navigation">
-          <a href="portfolio.html">Work</a>
-          <a href="about.html">About</a>
-          <a href="#connect">Connect</a>
-        </nav>
-      </header>
+<main id="scroller" class="scroller" tabindex="0" aria-label="Jessica Bosch" style="position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; outline: none">
+<section class="left" style="box-sizing: border-box; height: 100%; padding: 0 clamp(24px, 5.5vw, 80px) 30vh calc(clamp(20px, 3vw, 44px) + 57px); display: flex; align-items: center">
+<div style="width: min(50%, 800px); min-width: min(100%, 440px); display: flex; flex-direction: column; gap: 28px">
+<div style="position: relative"><h1 tabindex="-1" style="margin: 0; font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 800; font-size: clamp(36px, 4.7vw, 84px); line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance">I compute how molecules behave.</h1><canvas data-dots="true" aria-hidden="true" style="position: absolute; left: -130px; top: -130px; width: calc(100% + 260px); height: calc(100% + 260px); max-width: none; pointer-events: none"></canvas></div>
+<p style="margin: 0; max-width: 30em; font-size: clamp(17px, 1.4vw, 22px); line-height: 1.5; text-wrap: pretty">I'm Jessica Bosch, a mathematician in quantum chemistry. <br class="desk">I live in Vancouver, BC, with two cats.</p>
+<p class="sr">The page is one long drawing made of dots. One of the cats chases a ball of yarn down the page, past a squirrel and a ring of climate data, and sits down again next to her friend at the end.</p>
+</div>
+</section>
 
-      <main>
-        <section class="home-hero" id="home">
-          <div class="hero-kicker reveal">
-            <span class="status-dot"></span>
-            Senior Computational Scientist · Q Endeavors · Vancouver, BC
-          </div>
+<section style="box-sizing: border-box; height: 100%; padding: 0 clamp(24px, 5.5vw, 80px); display: flex; align-items: center; justify-content: flex-end">
+<div style="width: min(42%, 580px); min-width: min(100%, 420px); display: flex; flex-direction: column; gap: 24px">
+<div style="position: relative"><h2 tabindex="-1" style="margin: 0; font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 800; font-size: clamp(30px, 3.3vw, 60px); line-height: 1.05; letter-spacing: -0.04em; text-wrap: balance">Numerical methods with proof.</h2><canvas data-dots="true" aria-hidden="true" style="position: absolute; left: -130px; top: -130px; width: calc(100% + 260px); height: calc(100% + 260px); max-width: none; pointer-events: none"></canvas></div>
+<p style="margin: 0; font-size: clamp(17px, 1.3vw, 21px); line-height: 1.55; text-wrap: pretty">At Q Endeavors, I work on electronic-structure methods, the quantum-mechanical calculations that predict how molecules behave. I make them more accurate and more reliable, and I back them with proofs and careful numerical checks.</p>
+</div>
+</section>
 
-          <div class="hero-statement reveal">
-            <h1>
-              I solve complex
-              <span class="hero-word hero-word-math">systems.</span>
-              <span class="hero-word hero-word-visual"
-                >Then I make them legible.</span
-              >
-            </h1>
-          </div>
+<section class="left" style="box-sizing: border-box; height: 100%; padding: 0 clamp(24px, 5.5vw, 80px) 0 calc(clamp(20px, 3vw, 44px) + 57px); display: flex; align-items: center">
+<div style="width: min(44%, 620px); min-width: min(100%, 420px); display: flex; flex-direction: column; gap: 24px">
+<div style="position: relative"><h2 tabindex="-1" style="margin: 0; font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 800; font-size: clamp(30px, 3.3vw, 60px); line-height: 1.05; letter-spacing: -0.04em; text-wrap: balance">Years of gathering data.</h2><canvas data-dots="true" aria-hidden="true" style="position: absolute; left: -130px; top: -130px; width: calc(100% + 260px); height: calc(100% + 260px); max-width: none; pointer-events: none"></canvas></div>
+<p style="margin: 0; font-size: clamp(17px, 1.3vw, 21px); line-height: 1.55; text-wrap: pretty">In industry, I turned predictive models into fuel savings, led Tableau adoption across a company, and traced out-of-stocks through more than 150,000 weekly orders.</p>
+</div>
+</section>
 
-          <div class="hero-bottom reveal">
-            <p class="hero-lead">
-              Math PhD turned data scientist, analyst, visual storyteller — and
-              now back to scientific computing. I build high-performance
-              numerical methods and intuitive visual systems for difficult
-              problems.
-            </p>
+<section style="box-sizing: border-box; height: 100%; padding: 0 clamp(24px, 5.5vw, 80px); display: flex; align-items: center; justify-content: flex-end">
+<div style="width: min(42%, 580px); min-width: min(100%, 420px); display: flex; flex-direction: column; align-items: flex-start; gap: 24px">
+<div style="position: relative"><h2 tabindex="-1" style="margin: 0; font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 800; font-size: clamp(30px, 3.3vw, 60px); line-height: 1.05; letter-spacing: -0.04em; text-wrap: balance">After hours, I draw data.</h2><canvas data-dots="true" aria-hidden="true" style="position: absolute; left: -130px; top: -130px; width: calc(100% + 260px); height: calc(100% + 260px); max-width: none; pointer-events: none"></canvas></div>
+<p style="margin: 0; font-size: clamp(17px, 1.3vw, 21px); line-height: 1.55; text-wrap: pretty">Data visualization is my hobby. I design and build interactive stories, charts and dashboards with D3.js, React and Tableau.</p>
+<button type="button" data-open="projects" style="padding: 12px 0; border: 0; background: none; color: var(--ink); font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 700; font-size: 16px; cursor: pointer">See all projects</button>
+</div>
+</section>
 
-            <div class="hero-actions">
-              <a class="button button-primary" href="about.html"
-                >Follow the trajectory <span>↗</span></a
-              >
-              <a class="button button-ghost" href="portfolio.html"
-                >Explore visual work</a
-              >
-            </div>
-          </div>
+<section style="box-sizing: border-box; height: 100%; padding: clamp(110px, 17vh, 170px) clamp(24px, 5.5vw, 80px) 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 30px">
+<div style="position: relative"><h2 tabindex="-1" style="margin: 0; max-width: 13em; font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 800; font-size: clamp(34px, 4.7vw, 84px); line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance">Say hello.</h2><canvas data-dots="true" aria-hidden="true" style="position: absolute; left: -130px; top: -130px; width: calc(100% + 260px); height: calc(100% + 260px); max-width: none; pointer-events: none"></canvas></div>
+<nav aria-label="About and contact" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 36px; font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 700; font-size: 17px">
+<button type="button" data-open="about" style="padding: 12px 0; border: 0; background: none; color: var(--ink); font: inherit; line-height: inherit; cursor: pointer">About</button>
+<a href="mailto:jessica.bosch88@gmail.com" style="padding: 12px 0; text-decoration: none">Email</a>
+<a href="https://www.linkedin.com/in/jbosch88/" target="_blank" rel="noreferrer" style="padding: 12px 0; text-decoration: none">LinkedIn<span class="sr"> (opens in a new tab)</span></a>
+<a href="https://github.com/jessi88/" target="_blank" rel="noreferrer" style="padding: 12px 0; text-decoration: none">GitHub<span class="sr"> (opens in a new tab)</span></a>
+<a href="https://public.tableau.com/app/profile/jessica.bosch/" target="_blank" rel="noreferrer" style="padding: 12px 0; text-decoration: none">Tableau<span class="sr"> (opens in a new tab)</span></a>
+</nav>
+</section>
+</main>
 
-          <div
-            class="math-stage reveal"
-            aria-label="An abstract interactive field inspired by numerical mathematics"
-          >
-            <canvas id="math-canvas" aria-hidden="true"></canvas>
-            <div class="math-stage-grid" aria-hidden="true"></div>
-            <div class="math-stage-label label-a">PDEs</div>
-            <div class="math-stage-label label-b">Ax = λx</div>
-            <div class="math-stage-label label-c">C++</div>
-            <div class="math-stage-label label-d">D3.js</div>
-            <div class="math-stage-center">
-              <span class="stage-micro">CURRENT MODE</span>
-              <strong>COMPUTE<br />+ COMMUNICATE</strong>
-            </div>
-          </div>
-        </section>
+<nav class="scenes" aria-label="Page sections" style="position: absolute; right: clamp(4px, 1.4vw, 20px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column">
+<button type="button" aria-label="Start" aria-current="true" style="width: 44px; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center"><svg viewBox="0 0 24 31" fill="currentColor" aria-hidden="true"><path d="M12.400 6.500C12.200 4.600 12.800 3 14.200 1.800" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M1.500 13.200C1.500 7.800 6.200 5 12 5s10.500 2.800 10.500 8.200c0 1.200-.8 1.800-1.900 1.800H3.400c-1.100 0-1.900-.6-1.900-1.800Z"/><path d="M3.800 17.500h16.400c0 6.300-3.600 10.400-8.200 13-4.600-2.600-8.200-6.700-8.200-13Z"/></svg></button>
+<button type="button" aria-label="Quantum chemistry" style="width: 44px; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center"><svg viewBox="0 0 24 31" fill="currentColor" aria-hidden="true"><path d="M12.400 6.500C12.200 4.600 12.800 3 14.200 1.800" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M1.500 13.200C1.500 7.800 6.200 5 12 5s10.500 2.800 10.500 8.200c0 1.200-.8 1.800-1.900 1.800H3.400c-1.100 0-1.900-.6-1.900-1.800Z"/><path d="M3.800 17.500h16.400c0 6.300-3.600 10.400-8.200 13-4.600-2.600-8.200-6.700-8.200-13Z"/></svg></button>
+<button type="button" aria-label="Data in industry" style="width: 44px; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center"><svg viewBox="0 0 24 31" fill="currentColor" aria-hidden="true"><path d="M12.400 6.500C12.200 4.600 12.800 3 14.200 1.800" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M1.500 13.200C1.500 7.800 6.200 5 12 5s10.500 2.800 10.500 8.200c0 1.200-.8 1.800-1.900 1.800H3.400c-1.100 0-1.900-.6-1.900-1.800Z"/><path d="M3.800 17.500h16.400c0 6.300-3.600 10.400-8.200 13-4.600-2.600-8.200-6.700-8.200-13Z"/></svg></button>
+<button type="button" aria-label="Visualization" style="width: 44px; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center"><svg viewBox="0 0 24 31" fill="currentColor" aria-hidden="true"><path d="M12.400 6.500C12.200 4.600 12.800 3 14.200 1.800" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M1.500 13.200C1.500 7.800 6.200 5 12 5s10.500 2.800 10.500 8.200c0 1.200-.8 1.800-1.900 1.800H3.400c-1.100 0-1.900-.6-1.900-1.800Z"/><path d="M3.800 17.500h16.400c0 6.300-3.600 10.400-8.200 13-4.600-2.600-8.200-6.700-8.200-13Z"/></svg></button>
+<button type="button" aria-label="Contact" style="width: 44px; height: 30px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center"><svg viewBox="0 0 24 31" fill="currentColor" aria-hidden="true"><path d="M12.400 6.500C12.200 4.600 12.800 3 14.200 1.800" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M1.500 13.200C1.500 7.800 6.200 5 12 5s10.500 2.800 10.500 8.200c0 1.200-.8 1.800-1.900 1.800H3.400c-1.100 0-1.900-.6-1.900-1.800Z"/><path d="M3.800 17.500h16.400c0 6.300-3.600 10.400-8.200 13-4.600-2.600-8.200-6.700-8.200-13Z"/></svg></button>
+</nav>
+</div>
 
-        <section class="identity-section" aria-labelledby="identity-title">
-          <div class="section-index">01 / IDENTITY</div>
-          <div class="identity-grid">
-            <h2 id="identity-title">One career,<br />two instincts.</h2>
+<div id="projects" class="popup" role="dialog" aria-modal="true" aria-label="Projects" hidden>
+<button type="button" data-close aria-label="Close projects" style="position: absolute; top: 24px; right: clamp(16px, 3vw, 44px); width: 56px; height: 56px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; display: grid; place-items: center"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M21 3 3 21"/></svg></button>
+<div style="box-sizing: border-box; padding: clamp(40px, 7vh, 64px) clamp(24px, 5.5vw, 80px) 40px; display: flex; flex-direction: column; gap: clamp(20px, 3.6vh, 34px)">
+<h2 style="margin: 0; font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 800; font-size: clamp(38px, 4.7vw, 76px); line-height: 1; letter-spacing: -0.03em">Projects</h2>
+<div style="display: flex; align-items: flex-start; gap: clamp(24px, 4vw, 48px)">
+<ul role="list" style="flex: 1 1 0; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+<li><a href="https://jessi88.github.io/deadliest-animals/" target="_blank" rel="noreferrer" style="display: flex; align-items: center; gap: 18px; box-sizing: border-box; padding: 3px 0; min-height: clamp(48px, 6.7vh, 62px); color: var(--ink); text-decoration: none; transition: opacity .25s; font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(19px, 1.75vw, 28px); line-height: 1.15; letter-spacing: -0.03em"><img class="thumb" src="images/deadliest.jpg" alt="" loading="lazy" style="flex: none; width: 108px; height: 72px; margin: 6px 0; border-radius: 8px; object-fit: cover; object-position: left top"><span>Deadliest Animals</span><span style="position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%)"> (opens in a new tab)</span></a></li>
+<li><a href="https://jessi88.github.io/pacific-climate-rings/" target="_blank" rel="noreferrer" style="display: flex; align-items: center; gap: 18px; box-sizing: border-box; padding: 3px 0; min-height: clamp(48px, 6.7vh, 62px); color: var(--ink); text-decoration: none; transition: opacity .25s; font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(19px, 1.75vw, 28px); line-height: 1.15; letter-spacing: -0.03em"><img class="thumb" src="images/rings.jpg" alt="" loading="lazy" style="flex: none; width: 108px; height: 72px; margin: 6px 0; border-radius: 8px; object-fit: cover; object-position: left top"><span>Pacific Heat Rings</span><span style="position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%)"> (opens in a new tab)</span></a></li>
+<li><a href="https://jessi88.github.io/ocean-bloom/" target="_blank" rel="noreferrer" style="display: flex; align-items: center; gap: 18px; box-sizing: border-box; padding: 3px 0; min-height: clamp(48px, 6.7vh, 62px); color: var(--ink); text-decoration: none; transition: opacity .25s; font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(19px, 1.75vw, 28px); line-height: 1.15; letter-spacing: -0.03em"><img class="thumb" src="images/breath.jpg" alt="" loading="lazy" style="flex: none; width: 108px; height: 72px; margin: 6px 0; border-radius: 8px; object-fit: cover; object-position: left top"><span>Every Second Breath</span><span style="position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%)"> (opens in a new tab)</span></a></li>
+<li><a href="https://jessi88.github.io/noise-solution/" target="_blank" rel="noreferrer" style="display: flex; align-items: center; gap: 18px; box-sizing: border-box; padding: 3px 0; min-height: clamp(48px, 6.7vh, 62px); color: var(--ink); text-decoration: none; transition: opacity .25s; font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(19px, 1.75vw, 28px); line-height: 1.15; letter-spacing: -0.03em"><img class="thumb" src="images/noise.jpg" alt="" loading="lazy" style="flex: none; width: 108px; height: 72px; margin: 6px 0; border-radius: 8px; object-fit: cover; object-position: left top"><span>Noise Solution Impact Story</span><span style="position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%)"> (opens in a new tab)</span></a></li>
+<li><a href="https://public.tableau.com/app/profile/jessica.bosch/viz/NoiseSolution_17255935071240/NoiseSolution" target="_blank" rel="noreferrer" style="display: flex; align-items: center; gap: 18px; box-sizing: border-box; padding: 3px 0; min-height: clamp(48px, 6.7vh, 62px); color: var(--ink); text-decoration: none; transition: opacity .25s; font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(19px, 1.75vw, 28px); line-height: 1.15; letter-spacing: -0.03em"><img class="thumb" src="images/noisetab.jpg" alt="" loading="lazy" style="flex: none; width: 108px; height: 72px; margin: 6px 0; border-radius: 8px; object-fit: cover; object-position: left top"><span>Noise Solution Dashboard</span><span style="position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%)"> (opens in a new tab)</span></a></li>
+<li><a href="https://public.tableau.com/app/profile/jessica.bosch/viz/KheytiImpact/Intro" target="_blank" rel="noreferrer" style="display: flex; align-items: center; gap: 18px; box-sizing: border-box; padding: 3px 0; min-height: clamp(48px, 6.7vh, 62px); color: var(--ink); text-decoration: none; transition: opacity .25s; font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(19px, 1.75vw, 28px); line-height: 1.15; letter-spacing: -0.03em"><img class="thumb" src="images/kheyti.jpg" alt="" loading="lazy" style="flex: none; width: 108px; height: 72px; margin: 6px 0; border-radius: 8px; object-fit: cover; object-position: left top"><span>Kheyti Impact Dashboard</span><span style="position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%)"> (opens in a new tab)</span></a></li>
+<li><a href="https://jessi88.github.io/bubbleplot/" target="_blank" rel="noreferrer" style="display: flex; align-items: center; gap: 18px; box-sizing: border-box; padding: 3px 0; min-height: clamp(48px, 6.7vh, 62px); color: var(--ink); text-decoration: none; transition: opacity .25s; font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(19px, 1.75vw, 28px); line-height: 1.15; letter-spacing: -0.03em"><img class="thumb" src="images/bubble.jpg" alt="" loading="lazy" style="flex: none; width: 108px; height: 72px; margin: 6px 0; border-radius: 8px; object-fit: cover; object-position: left top"><span>Gapminder Bubble Plot</span><span style="position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%)"> (opens in a new tab)</span></a></li>
+<li><a href="https://jessi88.github.io/economist-barplot/" target="_blank" rel="noreferrer" style="display: flex; align-items: center; gap: 18px; box-sizing: border-box; padding: 3px 0; min-height: clamp(48px, 6.7vh, 62px); color: var(--ink); text-decoration: none; transition: opacity .25s; font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(19px, 1.75vw, 28px); line-height: 1.15; letter-spacing: -0.03em"><img class="thumb" src="images/economist.jpg" alt="" loading="lazy" style="flex: none; width: 108px; height: 72px; margin: 6px 0; border-radius: 8px; object-fit: cover; object-position: left top"><span>Economist Barplot</span><span style="position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%)"> (opens in a new tab)</span></a></li>
+<li><a href="https://jessi88.github.io/my-first-d3-chart/" target="_blank" rel="noreferrer" style="display: flex; align-items: center; gap: 18px; box-sizing: border-box; padding: 3px 0; min-height: clamp(48px, 6.7vh, 62px); color: var(--ink); text-decoration: none; transition: opacity .25s; font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(19px, 1.75vw, 28px); line-height: 1.15; letter-spacing: -0.03em"><img class="thumb" src="images/barplot.jpg" alt="" loading="lazy" style="flex: none; width: 108px; height: 72px; margin: 6px 0; border-radius: 8px; object-fit: cover; object-position: left top"><span>D3 Barplot</span><span style="position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%)"> (opens in a new tab)</span></a></li>
+<li><a href="https://jessi88.github.io/pokemon-card-collection/" target="_blank" rel="noreferrer" style="display: flex; align-items: center; gap: 18px; box-sizing: border-box; padding: 3px 0; min-height: clamp(48px, 6.7vh, 62px); color: var(--ink); text-decoration: none; transition: opacity .25s; font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(19px, 1.75vw, 28px); line-height: 1.15; letter-spacing: -0.03em"><img class="thumb" src="images/pokemon.jpg" alt="" loading="lazy" style="flex: none; width: 108px; height: 72px; margin: 6px 0; border-radius: 8px; object-fit: cover; object-position: left top"><span>Pokémon Card Collection</span><span style="position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%)"> (opens in a new tab)</span></a></li>
+<li><a href="https://jessi88.github.io/hero-section/" target="_blank" rel="noreferrer" style="display: flex; align-items: center; gap: 18px; box-sizing: border-box; padding: 3px 0; min-height: clamp(48px, 6.7vh, 62px); color: var(--ink); text-decoration: none; transition: opacity .25s; font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(19px, 1.75vw, 28px); line-height: 1.15; letter-spacing: -0.03em"><img class="thumb" src="images/hero.jpg" alt="" loading="lazy" style="flex: none; width: 108px; height: 72px; margin: 6px 0; border-radius: 8px; object-fit: cover; object-position: left top"><span>Minimal Homepage</span><span style="position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%)"> (opens in a new tab)</span></a></li>
+</ul>
+<div class="big" aria-hidden="true" style="flex: 0 0 52%; aspect-ratio: 3 / 2; position: sticky; top: 40px; overflow: hidden; border-radius: 14px">
+<img class="on" loading="lazy" src="images/deadliest.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: opacity .35s">
+<img loading="lazy" src="images/rings.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: opacity .35s">
+<img loading="lazy" src="images/breath.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: opacity .35s">
+<img loading="lazy" src="images/noise.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: opacity .35s">
+<img loading="lazy" src="images/noisetab.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: opacity .35s">
+<img loading="lazy" src="images/kheyti.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: opacity .35s">
+<img loading="lazy" src="images/bubble.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: opacity .35s">
+<img loading="lazy" src="images/economist.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: opacity .35s">
+<img loading="lazy" src="images/barplot.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: opacity .35s">
+<img loading="lazy" src="images/pokemon.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: opacity .35s">
+<img loading="lazy" src="images/hero.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: opacity .35s">
+</div>
+</div>
+</div>
+</div>
 
-            <article class="identity-card identity-card-calc">
-              <p class="card-index">A</p>
-              <p class="card-eyebrow">Compute</p>
-              <h3>Mathematics as an engine.</h3>
-              <p>
-                Numerical linear algebra, PDE solvers, scientific algorithms,
-                C++, Python, and high-performance computing. Today, that
-                foundation is applied to complex molecular simulation.
-              </p>
-            </article>
+<div id="about" class="popup" role="dialog" aria-modal="true" aria-label="About" hidden>
+<button type="button" data-close aria-label="Close about" style="position: absolute; top: 24px; right: clamp(16px, 3vw, 44px); width: 56px; height: 56px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; display: grid; place-items: center"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18M21 3 3 21"/></svg></button>
+<div style="box-sizing: border-box; min-height: 100%; padding: clamp(40px, 7vh, 64px) clamp(24px, 5.5vw, 80px) 40px; display: flex; flex-direction: column; gap: clamp(28px, 6vh, 60px)">
+<h2 style="margin: 0; max-width: 85%; font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 800; font-size: clamp(38px, 4.7vw, 76px); line-height: 1; letter-spacing: -0.03em">Jessica Bosch</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 44px clamp(48px, 8vw, 130px)">
+<div style="flex: 1.25 1 420px; min-width: 0; max-width: 680px; display: flex; flex-direction: column; gap: 20px; font-size: 19px; line-height: 1.55">
+<p style="margin: 0; text-wrap: pretty">I'm a Senior Computational Scientist at Q Endeavors in Vancouver, BC, working where applied mathematics meets quantum chemistry. I develop and analyze numerical methods that make molecular simulations more accurate and more reliable.</p>
+<p style="margin: 0; text-wrap: pretty">I'm German and trained as a mathematician. My PhD earned the Otto Hahn Medal. At UBC, I built algorithms for graph networks and spatial biological systems, taught courses in numerical approximation, and managed the learning platforms and workflows for high-enrollment computer science courses.</p>
+<p style="margin: 0; text-wrap: pretty">Then, I spent several years with data in industry, from fuel-reduction models to company-wide Tableau to dashboards that linked logistics to leadership decisions.</p>
+<p style="margin: 0; text-wrap: pretty">Outside work, I build data visualizations, co-lead the Greater Vancouver Tableau User Group and serve on the committee of Data ChangeMakers. I read, I hike, and I have more photos of my two cats and the local squirrels than I can count.</p>
+</div>
+<ul role="list" style="margin: 0; padding: 0; list-style: none; flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 22px; font-size: 17px; line-height: 1.4">
+<li style="display: flex; gap: 24px">
+<span style="flex: 0 0 92px; font-variant-numeric: tabular-nums">Since 2026</span>
+<span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em">Q Endeavors</span><span>Senior Computational Scientist</span></span>
+</li>
+<li style="display: flex; gap: 24px">
+<span style="flex: 0 0 92px; font-variant-numeric: tabular-nums">2025–26</span>
+<span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em">HelloFresh</span><span>Business Intelligence Analyst</span></span>
+</li>
+<li style="display: flex; gap: 24px">
+<span style="flex: 0 0 92px; font-variant-numeric: tabular-nums">2022–25</span>
+<span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em">REW</span><span>Data Analyst</span></span>
+</li>
+<li style="display: flex; gap: 24px">
+<span style="flex: 0 0 92px; font-variant-numeric: tabular-nums">2021–22</span>
+<span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em">Cascadia Scientific</span><span>Data Scientist</span></span>
+</li>
+<li style="display: flex; gap: 24px">
+<span style="flex: 0 0 92px; font-variant-numeric: tabular-nums">2016–21</span>
+<span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em">University of British Columbia</span><span>Postdoctoral fellow, then educational technology</span></span>
+</li>
+<li style="display: flex; gap: 24px">
+<span style="flex: 0 0 92px; font-variant-numeric: tabular-nums">2013–16</span>
+<span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Unbounded, 'Arial Black', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.25; letter-spacing: -0.02em">Max Planck Institute</span><span>Doctoral researcher in mathematics</span></span>
+</li>
 
-            <article class="identity-card identity-card-viz">
-              <p class="card-index">B</p>
-              <p class="card-eyebrow">Communicate</p>
-              <h3>Visualization as a way of thinking.</h3>
-              <p>
-                D3, React, Tableau, editorial structure, and interaction design.
-                I use visual systems to reveal structure in high-dimensional
-                data — not to decorate it.
-              </p>
-            </article>
-          </div>
-        </section>
-
-        <section class="trajectory-section" aria-labelledby="trajectory-title">
-          <div class="section-index">02 / TRAJECTORY</div>
-          <div class="trajectory-head">
-            <h2 id="trajectory-title">
-              A non-linear path.<br />A surprisingly coherent one.
-            </h2>
-            <p>
-              Research taught me rigor. Data work taught me usefulness. Design
-              taught me clarity. My current role brings those threads back
-              together.
-            </p>
-          </div>
-
-          <div class="trajectory-map">
-            <div
-              class="trajectory-sketch trajectory-sketch-desktop"
-              aria-hidden="true"
-            >
-              <svg viewBox="0 0 1000 230" preserveAspectRatio="none">
-                <path
-                  class="trajectory-path trajectory-path-shadow"
-                  d="M42 150 C180 46 328 205 495 124 C650 49 766 32 958 96"
-                />
-                <path
-                  class="trajectory-path"
-                  d="M42 150 C180 46 328 205 495 124 C650 49 766 32 958 96"
-                />
-                <circle class="trajectory-node" cx="54" cy="143" r="11" />
-                <circle class="trajectory-node" cx="495" cy="124" r="11" />
-                <circle
-                  class="trajectory-node trajectory-node-current"
-                  cx="946"
-                  cy="97"
-                  r="12"
-                />
-              </svg>
-              <span class="trajectory-note">not exactly a straight line →</span>
-            </div>
-
-            <div class="trajectory-sketch-mobile" aria-hidden="true">
-              <svg viewBox="0 0 88 420" preserveAspectRatio="none">
-                <path
-                  class="trajectory-path trajectory-path-shadow"
-                  d="M30 14 C70 78 10 132 42 202 C76 270 12 330 48 406"
-                />
-                <path
-                  class="trajectory-path"
-                  d="M30 14 C70 78 10 132 42 202 C76 270 12 330 48 406"
-                />
-
-                <circle class="trajectory-node" cx="31" cy="18" r="10" />
-                <circle class="trajectory-node" cx="42" cy="202" r="10" />
-                <circle
-                  class="trajectory-node trajectory-node-current"
-                  cx="48"
-                  cy="402"
-                  r="11"
-                />
-              </svg>
-            </div>
-
-            <div class="trajectory-line" role="list">
-              <div class="trajectory-stop" role="listitem">
-                <span class="year">2013–18</span>
-                <strong>Numerical mathematics</strong>
-                <small>Max Planck Institute · UBC</small>
-              </div>
-              <div class="trajectory-stop" role="listitem">
-                <span class="year">2021–26</span>
-                <strong>Data science + analytics</strong>
-                <small>Cascadia Scientific · REW · HelloFresh</small>
-              </div>
-              <div class="trajectory-stop current" role="listitem">
-                <span class="year">2026→</span>
-                <strong>Scientific computing</strong>
-                <small>Q Endeavors</small>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section
-          class="selected-work"
-          id="projects"
-          aria-labelledby="selected-title"
-        >
-          <div class="section-index">03 / SELECTED VISUAL WORK</div>
-          <div class="selected-head">
-            <h2 id="selected-title">My visual lab<br />after hours.</h2>
-            <a href="portfolio.html" class="text-link"
-              >See all projects <span>↗</span></a
-            >
-          </div>
-
-          <div class="work-grid">
-            <a
-              class="work-card work-card-deadliest"
-              href="https://jessi88.github.io/deadliest-animals/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <div class="work-number">01</div>
-
-              <div class="work-art deadliest-art" aria-hidden="true">
-                <div class="deadliest-radial"></div>
-              </div>
-
-              <div class="work-copy">
-                <p>Data storytelling</p>
-                <h3>Deadliest Animals</h3>
-                <span>
-                  What we fear vs. what kills us — told through scale, motion,
-                  and interaction.
-                </span>
-              </div>
-            </a>
-
-            <a
-              class="work-card work-card-rings"
-              href="https://jessi88.github.io/pacific-climate-rings/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <div class="work-number">02</div>
-              <div class="work-art rings-art" aria-hidden="true">
-                <span></span><span></span><span></span><span></span
-                ><span></span>
-              </div>
-              <div class="work-copy">
-                <p>Climate Change</p>
-                <h3>Pacific Heat Rings</h3>
-                <span
-                  >176 years of Pacific sea-surface temperature anomalies.</span
-                >
-              </div>
-            </a>
-
-            <a
-              class="work-card work-card-breath"
-              href="https://jessi88.github.io/ocean-bloom/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <div class="work-number">03</div>
-              <div class="work-art breath-art" aria-hidden="true"></div>
-              <div class="work-copy">
-                <p>Ocean science</p>
-                <h3>Every Second Breath</h3>
-                <span
-                  >A visual story about the North Atlantic phytoplankton
-                  bloom.</span
-                >
-              </div>
-            </a>
-          </div>
-        </section>
-
-        <section class="manifesto-section" aria-label="Working philosophy">
-          <p class="manifesto-small">THE THROUGH-LINE</p>
-          <p class="manifesto-big">
-            <span>Find the structure.</span>
-            <span>Build the system.</span>
-            <span>Make it <em>understandable.</em></span>
-          </p>
-        </section>
-
-        <section class="connect-section" id="connect">
-          <div class="connect-mark">∑</div>
-          <div>
-            <p class="section-index">04 / CONNECT</p>
-            <h2>Complex problem?<br />I’m listening.</h2>
-          </div>
-          <div class="connect-links">
-            <a href="mailto:jessica.bosch88@gmail.com">Email ↗</a>
-            <a
-              href="https://www.linkedin.com/in/jbosch88/"
-              target="_blank"
-              rel="noreferrer"
-              >LinkedIn ↗</a
-            >
-            <a
-              href="https://github.com/jessi88/"
-              target="_blank"
-              rel="noreferrer"
-              >GitHub ↗</a
-            >
-            <a
-              href="https://public.tableau.com/app/profile/jessica.bosch/"
-              target="_blank"
-              rel="noreferrer"
-              >Tableau ↗</a
-            >
-          </div>
-        </section>
-      </main>
-
-      <footer class="site-footer">
-        <p>Jessica Bosch · PhD Mathematics · Senior Computational Scientist</p>
-        <p>Built with curiosity, caffeine, and too many coordinate systems.</p>
-      </footer>
-    </div>
-  </body>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</body>
 </html>

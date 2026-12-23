@@ -1,48 +1,47 @@
-# Jessica Bosch — Personal Website
+# Jessica Bosch: Personal Website
 
-Personal portfolio for Jessica Bosch, Senior Computational Scientist, mathematician, and visual thinker.
+Personal website of Jessica Bosch, Senior Computational Scientist and mathematician in quantum chemistry.
 
 Live site: https://jessi88.github.io/
 
-## Pages
+The site is one page. A cat chases a ball of yarn down a single tall drawing made of dots, past a squirrel and a ring of climate data. About and Projects open as full-size popups.
 
-- `index.html` — homepage, current identity, career trajectory, selected visual work, and contact links
-- `about.html` — background, experience, toolbox, awards, and longer career story
-- `portfolio.html` — independent visual work and horizontally scrolling project gallery
+## Files
 
-## Supporting files
+- `index.html`: all text, including the About and Projects popups
+- `style.css`: colours, fonts and layout
+- `script.js`: scrolling, daylight and dark versions, sound button and popups
+- `yarn.js`: the drawing (WebGL2), the dotted headlines and the music
+- `images/`: project previews, browser icon and the picture shown when the link is shared
+- `fonts/`: Unbounded and Instrument Sans, with their licenses
 
-- `style.css` — responsive visual system, sketchbook / neo-brutalist styling, color palette, and motion preferences
-- `script.js` — page transitions, custom cursor, interactive math field, and horizontal project-rail behavior
+## Edit the site
 
-## Design
-
-The site combines bold minimalism with a paper-and-sketchbook feel: oversized typography, hand-drawn annotations, equation-inspired details, hard offset shadows, and a restrained blue / coral / yellow accent system.
+- **Text:** change it in `index.html`.
+- **Add a project:** in `index.html`, copy one list item in the Projects popup and change its link, picture and name. Then copy one picture in the large preview next to the list. Keep both in the same order, and put the picture file in `images/`.
+- **Colours:** change them in both `style.css` and the top of `script.js`, so the text and the drawing match.
+- **After changing `style.css`, `script.js` or `yarn.js`:** change `?v=yarn1` in `index.html` to a new value, so returning visitors get the new version.
 
 ## Accessibility
 
-The core foreground/background color combinations are designed to meet WCAG AA contrast targets for text. The stylesheet also respects `prefers-reduced-motion`, and the site uses semantic HTML landmarks, native links, descriptive iframe titles, and keyboard-focusable project navigation.
+- An automated check with axe-core (WCAG 2.2 A and AA rules) found no failures on the page or in either popup, in daylight and dark.
+- The site works with a keyboard. Popups close with Escape and return to where you were.
+- The drawing is described in text for screen readers.
+- The site follows the device's settings for dark mode and reduced motion.
+- Sound is off until the visitor turns it on.
 
-This is a lightweight personal site rather than a formally certified accessibility implementation, so accessibility should continue to be checked when colors, type sizes, or interactive components change.
+Automated checks don't catch everything, so check again after changing colours, text sizes or buttons.
 
 ## Run locally
 
-No build step is required.
-
-For the most reliable local preview, serve the folder with a simple static server, for example:
+No build step is required. In the site's folder, run:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then open:
-
-```text
-http://localhost:8000/
-```
-
-Opening `index.html` directly also works for the core site, although external embeds can behave more consistently when served over HTTP.
+Then open http://localhost:8000/.
 
 ## Deploy
 
-The site is compatible with GitHub Pages and other static hosts. Keep the files at the repository root and publish that root directory.
+The site runs on GitHub Pages. Keep the files at the top level of the repository.

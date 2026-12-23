@@ -1,445 +1,61 @@
-(() => {
-  const prefersReduced = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
+/* The page: scrolling, colours, sound and the two popups. The drawing itself is in yarn.js. */
+(function () {
+  const $ = (q, el = document) => el.querySelector(q), all = (q, el = document) => [...el.querySelectorAll(q)];
+  const page = $('#page'), behind = $('#behind'), cv = $('#drawing'), sc = $('#scroller'), root = document.documentElement;
+  const dark = matchMedia('(prefers-color-scheme: dark)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let fx, wd, snd, scene = 0, swap, from, panel = null, kept = null;
+  try { kept = localStorage.getItem('look'); } catch (e) {}
 
-  const finePointer = window.matchMedia("(pointer: fine)").matches;
+  /* cat: the cat that sits and runs; lie: the cat that waits; sq: the squirrel; cold and warm: the climate ring */
+  const DAY = { paper: '#EFE9F2', ink: '#2A0F3F', cat: '#4A1C78', lie: '#BC48B0', yarn: '#007F70', sq: '#B84715', nut: '#4A1C78', cold: '#4A1C78', warm: '#CF5418', hot: '#00705F', mark: '#4A1C78' };
+  const DARK = { dark: true, paper: '#0D1330', ink: '#EEF1FF', cat: '#8EA6FF', lie: '#FFB59E', yarn: '#FF4B58', sq: '#FFB75A', nut: '#8EA6FF', cold: '#4F72F5', warm: '#FFB0A0', hot: '#FF8A92', mark: '#8EA6FF' };
+  const isDark = () => (kept ? kept === 'dark' : dark.matches), colors = () => (isDark() ? DARK : DAY);
 
-  document.documentElement.classList.add("js");
-
-  // =========================
-  // PAGE TRANSITION
-  // =========================
-
-  requestAnimationFrame(() => {
-    document.body.classList.add("page-ready");
-  });
-
-  document.querySelectorAll("a[href]").forEach((link) => {
-    const href = link.getAttribute("href");
-
-    const isInternal =
-      href &&
-      !href.startsWith("#") &&
-      !href.startsWith("mailto:") &&
-      !href.startsWith("http") &&
-      !link.hasAttribute("target");
-
-    if (!isInternal || prefersReduced) return;
-
-    link.addEventListener("click", (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
-        return;
-      }
-
-      event.preventDefault();
-
-      document.body.classList.add("page-leaving");
-
-      window.setTimeout(() => {
-        window.location.href = href;
-      }, 300);
-    });
-  });
-
-  // =========================
-  // CUSTOM CURSOR
-  // =========================
-
-  if (finePointer && !prefersReduced) {
-    const dot = document.querySelector(".cursor-dot");
-    const ring = document.querySelector(".cursor-ring");
-
-    if (dot && ring) {
-      let mx = -100;
-      let my = -100;
-
-      let rx = -100;
-      let ry = -100;
-
-      window.addEventListener("mousemove", (event) => {
-        mx = event.clientX;
-        my = event.clientY;
-
-        dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-      });
-
-      const cursorLoop = () => {
-        // Higher value = faster following.
-        rx += (mx - rx) * 0.7;
-        ry += (my - ry) * 0.7;
-
-        ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-
-        requestAnimationFrame(cursorLoop);
-      };
-
-      cursorLoop();
-
-      document
-        .querySelectorAll("a, button, iframe, .identity-card, .experience-item")
-        .forEach((el) => {
-          el.addEventListener("mouseenter", () => {
-            document.body.classList.add("cursor-active");
-          });
-
-          el.addEventListener("mouseleave", () => {
-            document.body.classList.remove("cursor-active");
-          });
-        });
-    }
+  // ---- colours: the visitor's own choice, or what their device asks for
+  function look() {
+    const c = colors(), label = c.dark ? 'Switch to daylight version' : 'Switch to dark version', b = $('#look');
+    root.dataset.look = c.dark ? 'dark' : 'day'; b.setAttribute('aria-label', label); b.title = label; $('meta[name=theme-color]').content = c.paper;
+    if (!fx) return;
+    wd.inks([c.ink, c.cat, c.yarn]); clearTimeout(swap); cv.style.transition = 'none'; cv.style.opacity = calm.matches ? 1 : 0; fx.palette(c);
+    swap = setTimeout(() => { cv.style.transition = calm.matches ? 'none' : 'opacity .6s'; cv.style.opacity = 1; }, 60);
   }
-
-  // =========================
-  // INTERACTIVE MATH PARTICLES
-  // =========================
-
-  const canvas = document.querySelector("#math-canvas");
-
-  if (canvas && !prefersReduced) {
-    const ctx = canvas.getContext("2d");
-    const stage = canvas.parentElement;
-
-    let w = 0;
-    let h = 0;
-
-    let animationTime = 0;
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    let pointerX = 0.5;
-    let pointerY = 0.5;
-
-    // Initial orbital system.
-    const points = Array.from({ length: 36 }, (_, i) => ({
-      angle: (i / 36) * Math.PI * 2,
-
-      radius: 0.16 + (i % 9) * 0.035,
-
-      speed: 0.00016 + (i % 7) * 0.000018,
-
-      wobble: 0.8 + (i % 5) * 0.23,
-
-      offsetX: 0,
-      offsetY: 0,
-
-      vx: 0,
-      vy: 0,
-
-      x: 0,
-      y: 0,
-    }));
-
-    // =========================
-    // RESIZE CANVAS
-    // =========================
-
-    const resize = () => {
-      const rect = stage.getBoundingClientRect();
-
-      w = rect.width;
-      h = rect.height;
-
-      canvas.width = Math.max(1, Math.floor(w * dpr));
-
-      canvas.height = Math.max(1, Math.floor(h * dpr));
-
-      canvas.style.width = `${w}px`;
-      canvas.style.height = `${h}px`;
-
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    resize();
-
-    new ResizeObserver(resize).observe(stage);
-
-    // =========================
-    // POINTER MOVEMENT
-    // =========================
-
-    stage.addEventListener("pointermove", (event) => {
-      const rect = stage.getBoundingClientRect();
-
-      pointerX = (event.clientX - rect.left) / rect.width;
-
-      pointerY = (event.clientY - rect.top) / rect.height;
-    });
-
-    stage.addEventListener("pointerleave", () => {
-      pointerX = 0.5;
-      pointerY = 0.5;
-    });
-
-    // =========================
-    // ORBIT CALCULATION
-    // =========================
-
-    const getBasePosition = (point, time, cx, cy, scale) => {
-      const angle = point.angle + time * point.speed;
-
-      const distortion =
-        1 + Math.sin(angle * 3 + time * 0.0008) * 0.14 * point.wobble;
-
-      return {
-        x: cx + Math.cos(angle) * point.radius * scale * distortion * 1.25,
-
-        y: cy + Math.sin(angle) * point.radius * scale * 0.82,
-      };
-    };
-
-    // =========================
-    // CLICK INTERACTION
-    // =========================
-
-    stage.addEventListener("click", (event) => {
-      const rect = stage.getBoundingClientRect();
-
-      const clickX = event.clientX - rect.left;
-
-      const clickY = event.clientY - rect.top;
-
-      /*
-       * Match the moving orbital
-       * center used in draw().
-       */
-      const cx = w * (0.5 + (pointerX - 0.5) * 0.06);
-
-      const cy = h * (0.5 + (pointerY - 0.5) * 0.06);
-
-      const scale = Math.min(w, h);
-
-      // -------------------------
-      // PUSH EXISTING PARTICLES
-      // -------------------------
-
-      const pushRadius = 180;
-
-      points.forEach((point) => {
-        const dx = point.x - clickX;
-
-        const dy = point.y - clickY;
-
-        const distance = Math.hypot(dx, dy);
-
-        if (distance > 0 && distance < pushRadius) {
-          const strength = (1 - distance / pushRadius) * 18;
-
-          point.vx += (dx / distance) * strength;
-
-          point.vy += (dy / distance) * strength;
-        }
-      });
-
-      // -------------------------
-      // FIND CLICKED ORBIT
-      // -------------------------
-
-      /*
-       * Reverse the elliptical
-       * proportions used when
-       * drawing the orbit.
-       */
-      const dx = (clickX - cx) / 1.25;
-
-      const dy = (clickY - cy) / 0.82;
-
-      const clickedAngle = Math.atan2(dy, dx);
-
-      const clickedRadius = Math.min(
-        0.47,
-        Math.max(0.13, Math.hypot(dx, dy) / scale),
-      );
-
-      // -------------------------
-      // ADD PERMANENT PARTICLES
-      // -------------------------
-
-      const amount = 4;
-
-      for (let i = 0; i < amount; i++) {
-        const speed = 0.00015 + Math.random() * 0.00008;
-
-        /*
-         * Compensate for elapsed
-         * animation time so the
-         * new particle starts
-         * close to the click.
-         */
-        const startingAngle = clickedAngle - animationTime * speed;
-
-        points.push({
-          angle: startingAngle + (Math.random() - 0.5) * 0.18,
-
-          radius: clickedRadius + (Math.random() - 0.5) * 0.025,
-
-          speed,
-
-          wobble: 0.8 + Math.random() * 1.1,
-
-          offsetX: (Math.random() - 0.5) * 8,
-
-          offsetY: (Math.random() - 0.5) * 8,
-
-          vx: (Math.random() - 0.5) * 1.5,
-
-          vy: (Math.random() - 0.5) * 1.5,
-
-          x: clickX,
-          y: clickY,
-        });
-      }
-
-      // -------------------------
-      // LIMIT TOTAL PARTICLES
-      // -------------------------
-
-      const MAX_POINTS = 140;
-
-      if (points.length > MAX_POINTS) {
-        points.splice(0, points.length - MAX_POINTS);
-      }
-    });
-
-    // =========================
-    // DRAW LOOP
-    // =========================
-
-    const draw = (time) => {
-      animationTime = time;
-
-      ctx.clearRect(0, 0, w, h);
-
-      /*
-       * The whole system moves
-       * very slightly toward
-       * the pointer.
-       */
-      const cx = w * (0.5 + (pointerX - 0.5) * 0.06);
-
-      const cy = h * (0.5 + (pointerY - 0.5) * 0.06);
-
-      const scale = Math.min(w, h);
-
-      points.forEach((point, i) => {
-        const base = getBasePosition(point, time, cx, cy, scale);
-
-        // -----------------------
-        // CLICK PHYSICS
-        // -----------------------
-
-        /*
-         * Reduce velocity after
-         * particles are pushed.
-         */
-        point.vx *= 0.88;
-        point.vy *= 0.88;
-
-        /*
-         * Offset gradually decays,
-         * bringing each particle
-         * back to its orbit.
-         */
-        point.offsetX = (point.offsetX + point.vx) * 0.93;
-
-        point.offsetY = (point.offsetY + point.vy) * 0.93;
-
-        const x = base.x + point.offsetX;
-
-        const y = base.y + point.offsetY;
-
-        /*
-         * Store actual screen
-         * position for click
-         * collision calculations.
-         */
-        point.x = x;
-        point.y = y;
-
-        // -----------------------
-        // PARTICLE
-        // -----------------------
-
-        const size = i % 8 === 0 ? 3.4 : 1.6;
-
-        ctx.beginPath();
-
-        ctx.arc(x, y, size, 0, Math.PI * 2);
-
-        ctx.fillStyle =
-          i % 8 === 0
-            ? "rgba(255,107,74,.92)"
-            : i % 5 === 0
-              ? "rgba(53,87,244,.72)"
-              : "rgba(23,23,23,.42)";
-
-        ctx.fill();
-
-        // -----------------------
-        // CONNECTING LINES
-        // -----------------------
-
-        if (i % 3 === 0 && points.length > 5) {
-          const q = points[(i + 5) % points.length];
-
-          const qBase = getBasePosition(q, time, cx, cy, scale);
-
-          const qx = qBase.x + q.offsetX;
-
-          const qy = qBase.y + q.offsetY;
-
-          ctx.beginPath();
-
-          ctx.moveTo(x, y);
-
-          ctx.lineTo(qx, qy);
-
-          ctx.strokeStyle = "rgba(23,23,23,.08)";
-
-          ctx.lineWidth = 1;
-
-          ctx.stroke();
-        }
-      });
-
-      requestAnimationFrame(draw);
-    };
-
-    requestAnimationFrame(draw);
+  $('#look').addEventListener('click', () => { kept = isDark() ? 'day' : 'dark'; try { localStorage.setItem('look', kept); } catch (e) {} look(); });
+  dark.addEventListener('change', () => { if (!kept) look(); });
+  look();
+
+  // ---- the drawing, the dotted headlines and the sound
+  snd = window.Sound('Kalimba');
+  fx = window.World(cv, { world: 'Yarn', stage: page, palette: colors(), paper: '#E4E8EE', inkA: '#1626C4', inkB: '#F0361C', calm: calm.matches, onKnock: (v) => snd.knock(v) });
+  wd = window.Words(page, fx, [colors().ink, colors().cat, colors().yarn]); wd.calm(calm.matches);
+  calm.addEventListener('change', () => { fx.calm(calm.matches); wd.calm(calm.matches); });
+  $('#sound').addEventListener('click', (e) => { const on = snd.toggle(), b = e.currentTarget; b.setAttribute('aria-pressed', on); $('path', b).setAttribute('d', on ? 'M2 10c3-9 6-9 9 0s6 9 9 0 6-9 10 0' : 'M2 10h28'); });
+  const at = (e) => { const r = page.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+  page.addEventListener('pointermove', (e) => { fx.move(...at(e)); wd.move(e.clientX, e.clientY); });
+  page.addEventListener('pointerleave', () => wd.leave());
+  page.addEventListener('click', (e) => { if (panel || e.target.closest('a,button')) return; fx.click(...at(e)); wd.click(e.clientX, e.clientY); });
+
+  // ---- sections
+  const acorns = all('.scenes button');
+  function onScroll() {
+    const v = sc.scrollTop / sc.clientHeight, i = Math.round(v); fx.scroll(v); if (i === scene) return;
+    scene = i; acorns.forEach((b, k) => { if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
   }
+  function go(i) { const h = $('h1,h2', sc.children[i]); h.focus({ preventScroll: true }); sc.scrollTo({ top: i * sc.clientHeight, behavior: calm.matches ? 'auto' : 'smooth' }); }
+  sc.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  acorns.forEach((b, i) => b.addEventListener('click', () => go(i))); $('#home').addEventListener('click', () => go(0));
 
-  // =========================
-  // HORIZONTAL PROJECT RAIL
-  // =========================
-
-  document.querySelectorAll(".projects-rail").forEach((rail) => {
-    rail.addEventListener(
-      "wheel",
-      (event) => {
-        if (window.innerWidth < 960) return;
-
-        // Keep normal vertical page scrolling
-        // when the pointer is over project text.
-        if (event.target.closest(".project-slide-copy")) {
-          return;
-        }
-
-        // Preserve native horizontal scrolling.
-        if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
-          return;
-        }
-
-        if (rail.scrollWidth <= rail.clientWidth) {
-          return;
-        }
-
-        event.preventDefault();
-
-        rail.scrollLeft += event.deltaY * 0.9;
-      },
-      {
-        passive: false,
-      },
-    );
-  });
+  // ---- popups
+  const list = $('#projects ul'), links = all('a', list), pics = all('#projects .big img');
+  function pick(i) { list.classList.toggle('picking', i !== null); links.forEach((a, k) => a.classList.toggle('on', k === i)); pics.forEach((p, k) => p.classList.toggle('on', k === (i || 0))); }
+  links.forEach((a, i) => { a.addEventListener('mouseenter', () => pick(i)); a.addEventListener('focus', () => pick(i)); }); list.addEventListener('mouseleave', () => pick(null));
+  function open(id) { from = document.activeElement; panel = $('#' + id); pick(null); panel.hidden = false; panel.scrollTop = 0; behind.inert = true; $('[data-close]', panel).focus(); }
+  function close() {
+    if (!panel) return; panel.hidden = true; panel = null; behind.inert = false; if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    if (from && from.isConnected && from !== document.body) from.focus({ preventScroll: true });
+  }
+  all('[data-open]').forEach((b) => b.addEventListener('click', () => open(b.dataset.open))); all('[data-close]').forEach((b) => b.addEventListener('click', close));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  // links such as jessi88.github.io/#about open a popup directly
+  function hash() { const id = location.hash.slice(1); if (id === 'about' || id === 'projects') { if (panel) panel.hidden = true; open(id); } }
+  addEventListener('hashchange', hash); hash();
 })();
