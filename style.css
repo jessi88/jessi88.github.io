@@ -1,9 +1,8 @@
 @font-face{font-family:Unbounded;src:url(fonts/unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 
-/* Colours: daylight and dark. style.css and the colors() function in script.js use the same values. */
+/* Colours: daylight unless the visitor picks dark. style.css and the colors() function in script.js use the same values. */
 :root{--paper:#EFE9F2;--ink:#2A0F3F;--hot:#00705F;--mark:#4A1C78;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-look=day]){--paper:#0D1330;--ink:#EEF1FF;--hot:#FF8A92;--mark:#8EA6FF;color-scheme:dark}}
 :root[data-look=dark]{--paper:#0D1330;--ink:#EEF1FF;--hot:#FF8A92;--mark:#8EA6FF;color-scheme:dark}
 
 body{margin:0;background:var(--paper)}

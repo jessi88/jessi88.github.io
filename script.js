@@ -2,16 +2,16 @@
 (function () {
   const $ = (q, el = document) => el.querySelector(q), all = (q, el = document) => [...el.querySelectorAll(q)];
   const page = $('#page'), behind = $('#behind'), cv = $('#drawing'), sc = $('#scroller'), root = document.documentElement;
-  const dark = matchMedia('(prefers-color-scheme: dark)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let fx, wd, snd, scene = 0, swap, from, panel = null, kept = null;
   try { kept = localStorage.getItem('look'); } catch (e) {}
 
   /* cat: the cat that sits and runs; lie: the cat that waits; sq: the squirrel; cold and warm: the climate ring */
   const DAY = { paper: '#EFE9F2', ink: '#2A0F3F', cat: '#4A1C78', lie: '#BC48B0', yarn: '#007F70', sq: '#B84715', nut: '#4A1C78', cold: '#4A1C78', warm: '#CF5418', hot: '#00705F', mark: '#4A1C78' };
   const DARK = { dark: true, paper: '#0D1330', ink: '#EEF1FF', cat: '#8EA6FF', lie: '#FFB59E', yarn: '#FF4B58', sq: '#FFB75A', nut: '#8EA6FF', cold: '#4F72F5', warm: '#FFB0A0', hot: '#FF8A92', mark: '#8EA6FF' };
-  const isDark = () => (kept ? kept === 'dark' : dark.matches), colors = () => (isDark() ? DARK : DAY);
+  const isDark = () => kept === 'dark', colors = () => (isDark() ? DARK : DAY);
 
-  // ---- colours: the visitor's own choice, or what their device asks for
+  // ---- colours: daylight, unless the visitor picks dark
   function look() {
     const c = colors(), label = c.dark ? 'Switch to daylight version' : 'Switch to dark version', b = $('#look');
     root.dataset.look = c.dark ? 'dark' : 'day'; b.setAttribute('aria-label', label); b.title = label; $('meta[name=theme-color]').content = c.paper;
@@ -20,7 +20,6 @@
     swap = setTimeout(() => { cv.style.transition = calm.matches ? 'none' : 'opacity .6s'; cv.style.opacity = 1; }, 60);
   }
   $('#look').addEventListener('click', () => { kept = isDark() ? 'day' : 'dark'; try { localStorage.setItem('look', kept); } catch (e) {} look(); });
-  dark.addEventListener('change', () => { if (!kept) look(); });
   look();
 
   // ---- the drawing, the dotted headlines and the sound
